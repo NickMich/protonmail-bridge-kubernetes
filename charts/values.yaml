@@ -1,0 +1,31 @@
+
+image:
+  tag: "1.0"
+  pullPolicy: Always
+
+resources:
+  limits:
+    cpu: 100m
+    memory: 128Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+services:
+  - name: protonmail-bridge
+    image: dancwilliams/protonmail-bridge:latest
+    type: NodePort
+    ports:
+      - name: smtp
+        protocol: TCP
+        port: 25
+      - name: imap
+        protocol: TCP
+        port: 143
+    volumes:
+    - name: protonmail-data
+      persistentVolumeClaim: 
+        claimName: protonmail-bridge-pv-claim
+    volumeMounts:
+    - mountPath: "/root/"
+      name: protonmail-data
